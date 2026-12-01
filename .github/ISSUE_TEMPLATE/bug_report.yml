@@ -1,0 +1,64 @@
+name: Bug report
+description: Something produced a wrong result, crashed, or contradicted its own documentation.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: these tools are deliberately conservative. A tool that answers
+        `UNKNOWN`, refuses a burned benchmark manifest, or declines to certify a case it
+        cannot prove is behaving correctly. Please report those as *wrong* only when the
+        tool claims something it cannot support.
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of the version command, or the release tag you installed.
+      placeholder: "0.2.0 (from `pip show <package>` or the release tag)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The observed result, quoted exactly. Paste real output, not a paraphrase.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+      description: Point at the documentation line or the contract that the result violates.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: |
+        The smallest command sequence that reproduces this from a clean checkout.
+        Self-contained fixtures only — do not attach private data, model weights, or credentials.
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "OS, Python version, package version, relevant optional extras"
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I removed credentials, tokens, and private data from everything pasted above.
+          required: true
+        - label: This is reproducible from a clean checkout of the default branch or the named release.
+          required: true

@@ -1,0 +1,42 @@
+name: Feature or scope proposal
+description: Propose a capability, or argue that the tool should refuse to do something.
+title: "[proposal] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These projects are narrow on purpose. A proposal that makes the tool claim less,
+        or fail more loudly, is as welcome as one that adds a capability.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The failure this prevents
+      description: Describe the concrete wrong outcome a user gets today. Not the missing feature.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: What the tool should do, and what it should refuse to do.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How it could be verified
+      description: |
+        What test or fixture would prove this works? If the proposal involves a performance
+        or accuracy claim, state the sample size and the comparison baseline.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Including "do nothing and document the limit", which is often correct.
